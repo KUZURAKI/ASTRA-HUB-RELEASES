@@ -25,14 +25,10 @@
 | --- | --- | --- |
 | Стартовый экран и настройки | [ZIP](https://github.com/KUZURAKI/ASTRA-HUB-RELEASES/releases/latest/download/ASTRA-HUB-base-macos.zip) | [EXE](https://github.com/KUZURAKI/ASTRA-HUB-RELEASES/releases/latest/download/ASTRA-HUB-base-windows-setup.exe) |
 | VPN | [ZIP](https://github.com/KUZURAKI/ASTRA-HUB-RELEASES/releases/latest/download/ASTRA-HUB-vpn-macos.zip) | [EXE](https://github.com/KUZURAKI/ASTRA-HUB-RELEASES/releases/latest/download/ASTRA-HUB-vpn-windows-setup.exe) |
-| Agent | [ZIP](https://github.com/KUZURAKI/ASTRA-HUB-RELEASES/releases/latest/download/ASTRA-HUB-agent-macos.zip) | [EXE](https://github.com/KUZURAKI/ASTRA-HUB-RELEASES/releases/latest/download/ASTRA-HUB-agent-windows-setup.exe) |
-| VPN и Agent | [ZIP](https://github.com/KUZURAKI/ASTRA-HUB-RELEASES/releases/latest/download/ASTRA-HUB-agent-vpn-macos.zip) | [EXE](https://github.com/KUZURAKI/ASTRA-HUB-RELEASES/releases/latest/download/ASTRA-HUB-agent-vpn-windows-setup.exe) |
 | Запрет | — | [EXE](https://github.com/KUZURAKI/ASTRA-HUB-RELEASES/releases/latest/download/ASTRA-HUB-zapret-windows-setup.exe) |
 | VPN и Запрет | — | [EXE](https://github.com/KUZURAKI/ASTRA-HUB-RELEASES/releases/latest/download/ASTRA-HUB-vpn-zapret-windows-setup.exe) |
-| Запрет и Agent | — | [EXE](https://github.com/KUZURAKI/ASTRA-HUB-RELEASES/releases/latest/download/ASTRA-HUB-agent-zapret-windows-setup.exe) |
-| VPN, Запрет и Agent | — | [EXE](https://github.com/KUZURAKI/ASTRA-HUB-RELEASES/releases/latest/download/ASTRA-HUB-agent-vpn-zapret-windows-setup.exe) |
 
-Чтобы составить ссылку вручную, подставьте набор в имя файла `ASTRA-HUB-<набор>-macos.zip` или `ASTRA-HUB-<набор>-windows-setup.exe`. Используйте `agent`, `vpn`, `zapret` в алфавитном порядке через дефис. Пакет со стартовым экраном называется `base`. На macOS распакуйте ZIP и переместите `ASTRA HUB.app` в «Программы». На Windows запустите скачанный EXE.
+Чтобы составить ссылку вручную, подставьте набор в имя файла `ASTRA-HUB-<набор>-macos.zip` или `ASTRA-HUB-<набор>-windows-setup.exe`. Используйте `vpn`, `zapret` в алфавитном порядке через дефис. Пакет со стартовым экраном называется `base`. На macOS распакуйте ZIP и переместите `ASTRA HUB.app` в «Программы». На Windows запустите скачанный EXE.
 
 ### Установка из терминала
 
@@ -41,13 +37,13 @@
 **macOS** · Терминал
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/KUZURAKI/ASTRA-HUB-RELEASES/main/install.sh | sh -s -- --modules=vpn,agent
+curl -fsSL https://raw.githubusercontent.com/KUZURAKI/ASTRA-HUB-RELEASES/main/install.sh | sh -s -- --modules=vpn,zapret
 ```
 
 **Windows** · PowerShell
 
 ```powershell
-$env:ASTRA_MODULES = "vpn,agent"
+$env:ASTRA_MODULES = "vpn,zapret"
 irm https://raw.githubusercontent.com/KUZURAKI/ASTRA-HUB-RELEASES/main/install.ps1 | iex
 Remove-Item Env:ASTRA_MODULES
 ```
@@ -68,7 +64,6 @@ Remove-Item Env:ASTRA_MODULES
 | --- | --- | --- |
 | **VPN** | Импорт подписок и ссылок VLESS, VMess, Trojan, Shadowsocks и Hysteria2. Proxy и TUN, избранное, пинг и обновление всех подписок или одной. Видимый срок действия подписки, если поставщик передаёт его. Исключения для сайтов и для приложений на Windows. Ядро Xray скачивается при первом запуске приложения с модулем VPN. | Windows и macOS |
 | **Запрет** | Выбор и запуск сценария, избранное, обновление Zapret и таймер работы. | Windows |
-| **Agent (Codex)** | Чат с вложениями и выбором модели. Загрузка сохранённой на сервере ASTRA HUB истории требует ключа доступа. | Windows и macOS |
 | **Настройки** | Светлая и тёмная темы, стандартный и стеклянный режимы, отдельный выбор фона и палитры. Меню можно перенести из шапки в левую панель. Таймеры VPN и Запрета можно показать в шапке, в панели или в обоих местах. | Windows и macOS |
 
 VPN и Запрет могут работать без регистрации, ключа доступа и сервера ASTRA HUB.
@@ -76,10 +71,6 @@ VPN и Запрет могут работать без регистрации, �
 ### Первое подключение к VPN
 
 Скопируйте ссылку или подписку и нажмите «Новый сервер» в разделе VPN. Выберите сервер из списка и нажмите на глобус. Чтобы видеть время подключения в шапке с любой страницы, включите «Статусы в меню» в настройках и выберите «Шапка» или «Везде».
-
-### Первый запуск Agent
-
-Откройте «Codex» в группе «Автоматизация». Приложение использует установленный Codex или скачает официальный пакет при первом запуске. Воспользуйтесь существующей сессией или войдите в аккаунт OpenAI, затем выберите модель и начните чат.
 
 ## Интерфейс
 
